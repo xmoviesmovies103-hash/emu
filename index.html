@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Redirecting to Stream...</title>
+    <script>
+        fetch('url.txt')
+            .then(response => response.text())
+            .then(url => {
+                if (url && url.startsWith('http')) {
+                    window.location.replace(url);
+                } else {
+                    document.body.innerHTML = '<h1>Stream is currently offline.</h1>';
+                }
+            })
+            .catch(() => {
+                document.body.innerHTML = '<h1>Error loading stream URL.</h1>';
+            });
+    </script>
+</head>
+<body>
+    <h1>Redirecting...</h1>
+</body>
+</html>
