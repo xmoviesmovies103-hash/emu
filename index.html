@@ -2,8 +2,12 @@
 <html>
 <head>
     <title>Redirecting to Stream...</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <script>
-        fetch('url.txt')
+        // The ?t=Date.now() forces the browser to bypass the cache and download the fresh url.txt
+        fetch('url.txt?t=' + Date.now())
             .then(response => response.text())
             .then(url => {
                 if (url && url.startsWith('http')) {
@@ -17,7 +21,7 @@
             });
     </script>
 </head>
-<body>
+<body style="background:#000; color:#fff; font-family:sans-serif; text-align:center; padding-top:20vh;">
     <h1>Redirecting...</h1>
 </body>
 </html>
